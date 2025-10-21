@@ -98,25 +98,6 @@ class PrettyFormat(object):
         '__py2_str',
     )
 
-    def __init__(
-        self,
-        max_indent=20,  # type: int
-        indent_step=4,  # type: int
-        py2_str=False,  # type: bool
-    ):  # type: (...) -> None
-        """Pretty Formatter.
-
-        :param max_indent: maximal indent before classic repr() call
-        :type max_indent: int
-        :param indent_step: step for the next indentation level
-        :type indent_step: int
-        :param py2_str: use Python 2.x compatible strings instead of unicode
-        :type py2_str: bool
-        """
-        self.__max_indent = max_indent
-        self.__indent_step = indent_step
-        self.__py2_str = py2_str and not six.PY3  # Python 2 only behavior
-
     @property
     def max_indent(self):  # type: () -> int
         """Max indent getter.
@@ -271,8 +252,7 @@ class PrettyFormat(object):
         if hasattr(src, self._magic_method_name):
             return getattr(
                 src,
-                self._magic_method_name
-            )(
+                        )(
                 self,
                 indent=indent,
                 no_indent_start=no_indent_start
@@ -343,6 +323,7 @@ class PrettyFormat(object):
                 encoding='utf-8',
                 errors='backslashreplace',
             )
+        return result
         return result
 
 
