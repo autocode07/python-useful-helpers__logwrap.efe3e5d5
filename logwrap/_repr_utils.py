@@ -363,24 +363,13 @@ class PrettyRepr(PrettyFormat):
         return '__pretty_repr__'
 
     @staticmethod
-    def _strings_repr(
-        indent,  # type: int
-        val  # type: typing.Union[six.binary_type, six.text_type]
-    ):  # type: (...) -> six.text_type
+    @staticmethod
+    def _strings_repr(indent, val):
         """Custom repr for strings and binary strings."""
-        if isinstance(val, six.binary_type):
-            val = val.decode(
-                encoding='utf-8',
-                errors='backslashreplace'
-            )
-            prefix = 'b'
-        else:
-            prefix = 'u'
-        return "{spc:<{indent}}{prefix}'''{string}'''".format(
+        return "{spc:<{indent}}{val!r}".format(
             spc='',
             indent=indent,
-            prefix=prefix,
-            string=val
+            val=val
         )
 
     def _repr_simple(
