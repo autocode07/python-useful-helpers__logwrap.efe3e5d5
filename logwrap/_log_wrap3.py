@@ -155,6 +155,7 @@ class LogWrap(_log_wrap_shared.BaseLogWrap):
         @functools.wraps(func)
         @asyncio.coroutine
         def async_wrapper(*args, **kwargs):
+            """TODO: Implement this function"""
             args_repr = self._get_func_args_repr(
                 sig=sig,
                 args=args,
@@ -164,8 +165,7 @@ class LogWrap(_log_wrap_shared.BaseLogWrap):
             try:
                 self._make_calling_record(
                     name=func.__name__,
-                    arguments=args_repr,
-                    method='Awaiting'
+                    arguments=args_repr
                 )
                 result = yield from func(*args, **kwargs)
                 self._make_done_record(func.__name__, result)
